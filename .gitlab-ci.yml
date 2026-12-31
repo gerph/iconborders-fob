@@ -42,7 +42,11 @@ build-modules-riscos:
   <<: *common
   stage: build
   script:
-    - ci/build.sh libs ram
+    # Only the default branch publishes the build; other branches just build.
+    - |
+      upload=
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ] ; then upload=--upload ; fi
+      ci/build.sh libs ram $upload
 
 
 #### Stages to execute ####
